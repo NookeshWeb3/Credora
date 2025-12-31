@@ -13,4 +13,4 @@ description: Mantle Rewards MVP Implementation
 - [x] 7. Launch frontend application <!-- id: 7 -->
 - [x] 8. Rename project to Credora <!-- id: 8 -->
 - [x] 9. Fix GitHub button functionality <!-- id: 9 -->
-- [ ] 10. Initialize and push to GitHub repository <!-- id: 10 -->
+- [x] 10. Initialize and push to GitHub repository (Local initialized) <!-- id: 10 -->
