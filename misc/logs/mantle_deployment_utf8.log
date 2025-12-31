@@ -1,0 +1,12 @@
+﻿[dotenv@17.2.3] injecting env (3) from .env -- tip: ΓÜÖ∩╕Å  enable debug logging with { debug: true }
+--- Starting Standalone Sepolia Deployment ---
+Deploying with account: 0xDCA52f5fA93568F947AC35AD8064be980b9c79f7
+Account balance: 100.0 ETH
+Sending deployment transaction...
+Transaction hash: 0x6fa42fa33939861e0ab2a330a9cbc63842bf5af099b0a609bae0e629a67a20d5
+Waiting for confirmation (this may take 30-60 seconds)...
+
+Γ£à SUCCESS!
+ContributorRewards deployed to: 0x59275F72d686069755Aab8F7F2f5597D45f0993b
+View on Etherscan: https://sepolia.etherscan.io/address/0x59275F72d686069755Aab8F7F2f5597D45f0993b
+--- Deployment Completed ---

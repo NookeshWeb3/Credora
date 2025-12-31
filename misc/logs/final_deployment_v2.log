@@ -1,0 +1,12 @@
+﻿[dotenv@17.2.3] injecting env (2) from .env -- tip: ≡ƒöÉ prevent committing .env to code: https://dotenvx.com/precommit
+--- Starting Standalone Sepolia Deployment ---
+Deploying with account: 0xDCA52f5fA93568F947AC35AD8064be980b9c79f7
+Account balance: 0.078505595299302254 ETH
+Sending deployment transaction...
+Transaction hash: 0x0d2fdf0061c0c7c40c1cc8bc4f3e6df765d241c20dbbd045bd93ea644d3034b1
+Waiting for confirmation (this may take 30-60 seconds)...
+
+Γ£à SUCCESS!
+ContributorRewards deployed to: 0x1e2f09233E024063B30Fb961107251747942732f
+View on Etherscan: https://sepolia.etherscan.io/address/0x1e2f09233E024063B30Fb961107251747942732f
+--- Deployment Completed ---
