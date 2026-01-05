@@ -1,9 +1,32 @@
-import { createWalletClient, custom } from 'viem';
+import { createWalletClient, createPublicClient, custom, http } from 'viem';
 import { sepolia } from 'viem/chains';
 // Import the artifact directly. Vite will bundle the JSON.
-import artifact from '../backend/artifacts/contracts/ContributorRewards.sol/ContributorRewards.json';
+// import artifact from '../backend/artifacts/contracts/ContributorRewards.sol/ContributorRewards.json';
 
-const CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3"; // Default Hardhat deployment address
+const CONTRIBUTOR_REWARDS_ABI = [
+    {
+        "inputs": [{ "internalType": "string", "name": "_githubUsername", "type": "string" }],
+        "name": "getScore",
+        "outputs": [
+            { "internalType": "uint256", "name": "", "type": "uint256" },
+            { "internalType": "uint256", "name": "", "type": "uint256" }
+        ],
+        "stateMutability": "view",
+        "type": "function"
+    },
+    {
+        "anonymous": false,
+        "inputs": [
+            { "indexed": false, "internalType": "string", "name": "githubUsername", "type": "string" },
+            { "indexed": false, "internalType": "uint256", "name": "newScore", "type": "uint256" },
+            { "indexed": false, "internalType": "uint256", "name": "timestamp", "type": "uint256" }
+        ],
+        "name": "ScoreUpdated",
+        "type": "event"
+    }
+];
+
+const CONTRACT_ADDRESS = "0x5FbDB2315678afecb367f032d93F642f64180aa3"; // Localhost Deployment
 
 // Define Localhost Chain
 const localhost = {
@@ -69,6 +92,50 @@ if (githubBtn) {
             githubBtn.disabled = true;
             githubBtn.classList.add('verified');
         }, 3000);
+    });
+}
+
+// Refresh Score Logic
+const refreshScoreBtn = document.getElementById('refreshScoreBtn');
+if (refreshScoreBtn) {
+    refreshScoreBtn.addEventListener('click', async () => {
+        if (typeof window.ethereum !== 'undefined') {
+            try {
+                const client = createPublicClient({
+                    chain: localhost,
+                    transport: http('http://127.0.0.1:8545')
+                });
+
+                // Read from contract
+                // We'll use a mocked username "DevUser123" for this demo
+                const username = "DevUser123";
+
+                console.log(`Fetching score for ${username}...`);
+                // alert(`Fetching score from chain for ${username}...`); // Debug Alert
+
+                try {
+                    const result = await client.readContract({
+                        address: CONTRACT_ADDRESS,
+                        abi: CONTRIBUTOR_REWARDS_ABI,
+                        functionName: 'getScore',
+                        args: [username]
+                    });
+
+                    console.log("Raw Result:", result);
+
+                    // Handle both Array and Object returns (just in case Viem behavior varies)
+                    const score = Array.isArray(result) ? result[0] : result;
+
+                    scoreValue.innerText = score.toString();
+                    alert(`✅ Success! Score from Chain: ${score}`);
+                } catch (readError) {
+                    console.error("Read Contract Error:", readError);
+                    alert(`❌ Contract Read Failed: ${readError.shortMessage || readError.message}`);
+                }
+            } catch (error) {
+                console.error("Error connecting wallet or client:", error);
+            }
+        }
     });
 }
 

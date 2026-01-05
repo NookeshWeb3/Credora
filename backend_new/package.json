@@ -1,0 +1,16 @@
+{
+  "name": "credora-backend",
+  "version": "1.0.0",
+  "description": "Smart contracts for Credora",
+  "main": "hardhat.config.js",
+  "scripts": {
+    "test": "npx hardhat test"
+  },
+  "devDependencies": {
+    "hardhat": "^2.22.10",
+    "@nomicfoundation/hardhat-toolbox": "^5.0.0",
+    "@nomicfoundation/hardhat-ethers": "^3.0.6",
+    "ethers": "^6.10.0",
+    "dotenv": "^16.4.5"
+  }
+}

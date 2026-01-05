@@ -1,0 +1,40 @@
+{
+  "_format": "hh-sol-cache-2",
+  "files": {
+    "D:\\hackathon\\Credora\\backend_new\\contracts\\ContributorRewards.sol": {
+      "lastModificationDate": 1767623277242,
+      "contentHash": "74b2fc69cc13cee8bc6a3de56bc9ee16",
+      "sourceName": "contracts/ContributorRewards.sol",
+      "solcConfig": {
+        "version": "0.8.19",
+        "settings": {
+          "optimizer": {
+            "enabled": false,
+            "runs": 200
+          },
+          "outputSelection": {
+            "*": {
+              "*": [
+                "abi",
+                "evm.bytecode",
+                "evm.deployedBytecode",
+                "evm.methodIdentifiers",
+                "metadata"
+              ],
+              "": [
+                "ast"
+              ]
+            }
+          }
+        }
+      },
+      "imports": [],
+      "versionPragmas": [
+        "^0.8.19"
+      ],
+      "artifacts": [
+        "ContributorRewards"
+      ]
+    }
+  }
+}

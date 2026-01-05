@@ -10,37 +10,38 @@ contract ContributorRewards {
     address public owner;
 
     // A mapping stores data like a dictionary: key (GitHub username) => value (Score)
-    mapping(string => uint256) public contributorScores;
-
-    // Events allow us to "log" changes on the blockchain so our website can see them
-    event ScoreUpdated(string githubUsername, uint256 newScore);
-
-    // This runs once when the contract is created
-    constructor() {
-        owner = msg.sender; // The person who deploys the contract is the owner
+    struct Contributor {
+        uint256 score;
+        uint256 lastUpdated;
     }
 
-    // A "modifier" is a rule that we can apply to functions
+    mapping(string => Contributor) public contributors;
+
+    event ScoreUpdated(string githubUsername, uint256 newScore, uint256 timestamp);
+
+    constructor() {
+        owner = msg.sender;
+    }
+
     modifier onlyOwner() {
         require(msg.sender == owner, "Only the owner can do this");
-        _; // This means "continue with the function"
+        _;
     }
 
-    /**
-     * @dev Updates the score for a specific GitHub user.
-     * @param _githubUsername The GitHub handle of the contributor.
-     * @param _score The numeric score calculated by our rules/AI.
-     */
     function updateScore(string memory _githubUsername, uint256 _score) public onlyOwner {
-        contributorScores[_githubUsername] = _score;
-        emit ScoreUpdated(_githubUsername, _score);
+        contributors[_githubUsername] = Contributor(_score, block.timestamp);
+        emit ScoreUpdated(_githubUsername, _score, block.timestamp);
     }
 
-    /**
-     * @dev A simple function to check a score without spending "Gas" (transaction fees).
-     * @param _githubUsername The GitHub handle to look up.
-     */
-    function getScore(string memory _githubUsername) public view returns (uint256) {
-        return contributorScores[_githubUsername];
+    function batchUpdateScore(string[] memory _githubUsernames, uint256[] memory _scores) public onlyOwner {
+        require(_githubUsernames.length == _scores.length, "Mismatched arrays");
+        for (uint i = 0; i < _githubUsernames.length; i++) {
+            updateScore(_githubUsernames[i], _scores[i]);
+        }
+    }
+
+    function getScore(string memory _githubUsername) public view returns (uint256, uint256) {
+        Contributor memory c = contributors[_githubUsername];
+        return (c.score, c.lastUpdated);
     }
 }
